@@ -1,7 +1,8 @@
 #!/usr/bin/python3
 """Tuxsitter background service (runs as root via systemd).
 
-* tracks screen time of child accounts and logs them out when time is up
+* tracks screen time of child accounts; when time is up the child's panel indicator covers the
+  screen (apps keep running) - or, if the parents chose so, the child is logged out
 * keeps the nftables rules for the per-account DNS filter in place; the filter itself
   runs as a separate, unprivileged process (dnsproxy.py / tuxsitter-dns.service)
 * answers the parent app and the child's panel indicator on a UNIX socket
@@ -29,6 +30,7 @@ log = logging.getLogger("tuxsitter")
 
 TICK = 10           # seconds per loop
 GRACE = 60          # seconds between "time is up" and logout
+COVER_TIMEOUT = 90  # cover mode: log out only if the child's cover screen stops checking in
 EXTRA_CHOICES = (15, 30, 60)
 HISTORY_DAYS = 60
 
@@ -58,6 +60,22 @@ def is_admin(name):
         except KeyError:
             pass
     return False
+
+
+TRAY_PATH = "/usr/lib/tuxsitter/tray.py"
+
+
+def is_tray(pid, uid):
+    """Is pid the child's own Tuxsitter indicator (the installed tray.py)?"""
+    if not pid or uid is None:
+        return False
+    try:
+        st = os.stat("/proc/%d" % pid)
+        with open("/proc/%d/cmdline" % pid, "rb") as f:
+            argv = f.read().split(b"\0")
+    except OSError:
+        return False
+    return st.st_uid == uid and len(argv) > 1 and argv[1].decode(errors="replace") == TRAY_PATH
 
 
 # ---------------------------------------------------------------------------
@@ -116,6 +134,7 @@ class Daemon:
             self.state.setdefault(k, {})
         self.sessions = {}
         self.ending = {}         # user -> logout timestamp
+        self.covered = {}        # user -> when the child's cover screen last checked in
         self.pin_fail = {}       # uid -> [count, locked_until]
         self.last_tick = time.time()
         self.last_save = 0
@@ -256,7 +275,11 @@ class Daemon:
                 limited_by = "limit"
 
         ending = self.ending.get(user)
+        cover = self.cover_mode() and reason is not None
+        covered = cover and ending is not None and self.covered.get(user, 0) > now - COVER_TIMEOUT
         return {
+            "cover": cover,
+            "covered": covered,
             "limited_by": limited_by,
             "until": until,
             "managed": True,
@@ -270,7 +293,7 @@ class Daemon:
             "reason": reason,
             "next_day": next_day,
             "next_time": next_time,
-            "ending_in": max(0, int(ending - now)) if ending else None,
+            "ending_in": max(0, int(ending - now)) if ending and not covered else None,
             "locked_today": self.state["locked"].get(user) == d,
             "holiday_mode": bool(c.get("holiday_mode")),
             "is_admin": is_admin(user),
@@ -300,14 +323,21 @@ class Daemon:
                 st = self.status(user, now)
                 if st["remaining"] is not None and st["remaining"] <= 0 and s and s["any"]:
                     if user not in self.ending:
-                        self.ending[user] = now + GRACE
-                        log.info("%s: time is up (%s) - logout in %ds", user, st["reason"], GRACE)
+                        # cover mode: the deadline is pushed back as long as the cover screen checks in
+                        wait = COVER_TIMEOUT if self.cover_mode() else GRACE
+                        self.ending[user] = now + wait
+                        log.info("%s: time is up (%s) - %s", user, st["reason"],
+                                 "cover screen" if self.cover_mode() else "logout in %ds" % wait)
                     elif now >= self.ending[user]:
+                        if self.cover_mode():
+                            log.warning("%s: cover screen is not running", user)
                         log.info("Logging out %s", user)
                         subprocess.run(["loginctl", "terminate-user", user], timeout=15)
                         self.ending.pop(user, None)
+                        self.covered.pop(user, None)
                 else:
                     self.ending.pop(user, None)
+                    self.covered.pop(user, None)
         if now - self.last_nft_check > 60:
             self.last_nft_check = now
             self.check_nft()
@@ -327,6 +357,19 @@ class Daemon:
                 C.save_json(C.STATE_FILE, self.state, 0o600)
             except OSError as e:
                 log.error("Cannot save state: %s", e)
+
+    def cover_mode(self):
+        return self.cfg.get("end_action") == "cover"
+
+    def cover_alive(self, user, pid):
+        """The child's indicator reports that its cover screen is shown -> no logout."""
+        if not is_tray(pid, user_uid(user)):
+            return
+        with self.lock:
+            if user in self.ending:
+                now = time.time()
+                self.ending[user] = now + COVER_TIMEOUT
+                self.covered[user] = now
 
     # ---- actions -----------------------------------------------------------
     def grant(self, user, minutes):
@@ -348,6 +391,7 @@ class Daemon:
             if self.state["locked"].get(user) == d:
                 self.state["locked"].pop(user)
             self.ending.pop(user, None)
+            self.covered.pop(user, None)
         log.info("%s: +%d minutes", user, minutes)
         self.save_state(force=True)
 
@@ -422,6 +466,8 @@ class Daemon:
             me = None
 
         if cmd == "status":
+            if msg.get("cover") and me in self.cfg["children"]:
+                self.cover_alive(me, pid)
             with self.lock:
                 st = self.status(me) if me else {"managed": False}
             st.pop("history", None)

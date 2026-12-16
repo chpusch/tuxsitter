@@ -13,7 +13,7 @@ def make_daemon(child):
     d.cfg = C.load_config()
     d.cfg["children"] = {"kid": child}
     d.state = {"usage": {}, "bonus": {}, "override": {}, "locked": {}}
-    d.sessions, d.ending, d.pin_fail = {}, {}, {}
+    d.sessions, d.ending, d.covered, d.pin_fail = {}, {}, {}, {}
     d.save_state = lambda force=False: None
     import admin
     d.auth = admin.Authorizer("/bin/false")
@@ -64,6 +64,46 @@ class StatusTests(unittest.TestCase):
         d.set_locked("kid", True)
         st = d.status("kid")
         self.assertEqual((st["remaining"], st["reason"]), (0, "locked"))
+
+    def test_cover_instead_of_logout(self):
+        d = make_daemon(C.new_child_config())
+        d.set_locked("kid", True)
+        self.assertEqual(d.cfg.get("end_action"), "logout")         # default: unchanged behaviour
+        self.assertFalse(d.status("kid")["cover"])
+        d.cfg["end_action"] = "cover"
+        self.assertTrue(d.status("kid")["cover"])
+
+    def test_cover_screen_keeps_session(self):
+        from unittest import mock
+        d = make_daemon(C.new_child_config())
+        d.cfg["end_action"] = "cover"
+        d.set_locked("kid", True)
+        d.last_tick = d.last_nft_check = time.time()
+        d.reload_if_changed = lambda force=False: None
+        d.check_nft = lambda: None
+        online = {"kid": {"any": True, "active": True}}
+        calls = []
+        with mock.patch.object(Dm, "sessions_by_user", return_value=online), \
+                mock.patch.object(Dm.subprocess, "run", side_effect=lambda *a, **k: calls.append(a[0])), \
+                mock.patch.object(Dm, "is_tray", return_value=True), \
+                mock.patch.object(Dm, "user_uid", return_value=4242):
+            t0 = time.time()
+            with mock.patch.object(Dm.time, "time", return_value=t0):
+                d.tick()
+            self.assertIn("kid", d.ending)
+            # the cover screen checks in -> no logout, even long after the time is up
+            with mock.patch.object(Dm.time, "time", return_value=t0 + Dm.COVER_TIMEOUT - 5):
+                d.cover_alive("kid", 1)
+                st = d.status("kid")
+            self.assertTrue(st["covered"])
+            self.assertIsNone(st["ending_in"])
+            with mock.patch.object(Dm.time, "time", return_value=t0 + Dm.COVER_TIMEOUT + 10):
+                d.tick()
+            self.assertEqual(calls, [])
+            # cover screen gone (e.g. killed) -> logged out as before
+            with mock.patch.object(Dm.time, "time", return_value=t0 + 3 * Dm.COVER_TIMEOUT):
+                d.tick()
+            self.assertEqual(calls, [["loginctl", "terminate-user", "kid"]])
 
     def test_pin_and_rate_limit(self):
         d = make_daemon(C.new_child_config())

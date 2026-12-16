@@ -1,6 +1,8 @@
 #!/usr/bin/python3
-"""Tuxsitter - panel indicator for the child account (remaining time, warnings, extra time)."""
+"""Tuxsitter - panel indicator for the child account (remaining time, warnings, extra time,
+cover screen when time is up)."""
 import os
+import subprocess
 import sys
 import time
 
@@ -10,7 +12,8 @@ from i18n import _, N_  # noqa: E402
 
 import gi  # noqa: E402
 gi.require_version("Gtk", "3.0")
-from gi.repository import Gtk, GLib  # noqa: E402
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gtk, Gdk, GLib  # noqa: E402
 
 # Which panel icon to use: XApp on desktops with an XApp panel applet (Cinnamon, MATE, Xfce),
 # AppIndicator everywhere else (Ubuntu's GNOME shows AppIndicators, but not XApp icons on Wayland).
@@ -68,6 +71,7 @@ def reason_text(reason, default=""):
 CSS = b"""
 .ks-count { font-size: 30pt; font-weight: bold; }
 .ks-title { font-size: 15pt; font-weight: bold; }
+.ks-cover-title { font-size: 22pt; font-weight: bold; }
 """
 
 
@@ -193,12 +197,98 @@ class EndWindow(Gtk.Window):
         self.count.set_text("0:%02d" % left if left < 60 else "%d:%02d" % divmod(left, 60))
 
 
+def can_cover():
+    """The cover screen needs X11: on Wayland a client cannot grab keyboard and mouse, so the
+    child could simply switch away. There the usual countdown and logout are used."""
+    display = Gdk.Display.get_default()
+    return display is not None and display.__gtype__.name == "GdkX11Display"
+
+
+class CoverWindow(Gtk.Window):
+    """Time is up (cover mode): covers the whole screen and takes keyboard and mouse.
+    Apps and games keep running behind it; the parent PIN unlocks more time."""
+
+    def __init__(self, tray):
+        super().__init__(title=_("Time is up"))
+        self.tray = tray
+        self.grabbed = False
+        self.set_decorated(False)
+        self.set_keep_above(True)
+        self.set_skip_taskbar_hint(True)
+        self.set_skip_pager_hint(True)
+        self.set_icon_name("tuxsitter")
+        self.stick()
+        self.fullscreen()
+        self.get_style_context().add_class("ks-cover")
+        self.connect("delete-event", lambda *_args: True)          # Alt+F4 does nothing
+        self.connect("focus-out-event", lambda *_args: GLib.idle_add(self.bring_back) and False)
+        self.connect("grab-broken-event", self.on_grab_broken)
+        self.connect("map-event", lambda *_args: self.grab() and False)
+        box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=14)
+        box.set_halign(Gtk.Align.CENTER)
+        box.set_valign(Gtk.Align.CENTER)
+        box.set_size_request(380, -1)
+        self.reason = lbl("", "ks-cover-title")
+        self.info = lbl("")
+        box.pack_start(Gtk.Image.new_from_icon_name("tuxsitter", Gtk.IconSize.DIALOG), False, False, 0)
+        box.pack_start(self.reason, False, False, 0)
+        box.pack_start(self.info, False, False, 0)
+        box.pack_start(lbl(_("More time can be unlocked with the parent PIN.")), False, False, 8)
+        self.extra = ExtraTimeBox(self.tray.refresh)
+        box.pack_start(self.extra, False, False, 0)
+        out = Gtk.Button(label=_("Log out"))
+        out.set_relief(Gtk.ReliefStyle.NONE)
+        out.connect("clicked", self.on_logout)
+        box.pack_start(out, False, False, 16)
+        self.add(box)
+
+    def update(self, st):
+        self.reason.set_text(reason_text(st.get("reason"), _("Your time is up.")))
+        txt = _("Everything keeps running in the background.")
+        nxt = C.next_text(st)
+        if nxt:
+            txt += "\n" + _("Next screen time: {when}.").format(when=nxt)
+        self.info.set_text(txt)
+
+    def grab(self):
+        win = self.get_window()
+        if win is None or self.grabbed:
+            return False
+        seat = Gdk.Display.get_default().get_default_seat()
+        # fails while another program (e.g. a game) still holds the mouse - retried every second
+        r = seat.grab(win, Gdk.SeatCapabilities.ALL, True, None, None, None, None)
+        self.grabbed = (r == Gdk.GrabStatus.SUCCESS)
+        if self.grabbed:
+            self.extra.pin.grab_focus()
+        return False
+
+    def on_grab_broken(self, *_args):
+        self.grabbed = False
+        return False
+
+    def bring_back(self):
+        self.grabbed = False
+        self.present()
+        self.grab()
+        return False
+
+    def tick(self):
+        if not self.grabbed or not self.is_active():
+            self.bring_back()
+
+    def on_logout(self, *_args):
+        sid = os.environ.get("XDG_SESSION_ID")
+        subprocess.Popen(["loginctl", "terminate-session", sid] if sid else
+                         ["loginctl", "terminate-user", str(os.getuid())])
+
+
 class Tray:
     def __init__(self):
         self.status = {}
         self.warned = set()
         self.warn_day = None
         self.end_win = None
+        self.cover_win = None
         self.icon = None
         self.menu = Gtk.Menu()
         self.m_time = Gtk.MenuItem(label="…")
@@ -261,13 +351,15 @@ class Tray:
     # ---- Status -------------------------------------------------------------
     def refresh(self):
         try:
-            st = C.request({"cmd": "status"}, timeout=3)
+            # "cover": tells the service that the cover screen is up, so it does not log out
+            st = C.request({"cmd": "status", "cover": self.cover_win is not None}, timeout=3)
         except (OSError, ValueError):
             st = None
         if not st or not st.get("managed"):
             self.status = {}
             self.hide()
             self.close_end()
+            self.close_cover()
             return True
         if self.icon is not None and self.kind == "appind":
             self.icon.set_status(AppIndicator.IndicatorStatus.ACTIVE)
@@ -288,7 +380,16 @@ class Tray:
         self.m_window.set_label(_("Allowed from {start} to {end}").format(start=win[0], end=win[1]) if win else _("No time-of-day limit"))
         self.set_label(short, longtxt)
         self.warnings(rem)
-        if st.get("ending_in") is not None:
+        if st.get("cover") and can_cover():
+            self.close_end()
+            if self.cover_win is None:
+                self.cover_win = CoverWindow(self)
+                self.cover_win.update(st)
+                self.cover_win.show_all()
+            self.cover_win.update(st)
+        else:
+            self.close_cover()
+        if st.get("ending_in") is not None and self.cover_win is None:
             if self.end_win is None:
                 self.end_win = EndWindow(self)
                 self.end_win.show_all()
@@ -298,6 +399,11 @@ class Tray:
         else:
             self.close_end()
         return True
+
+    def close_cover(self):
+        if self.cover_win is not None:
+            self.cover_win.destroy()
+            self.cover_win = None
 
     def close_end(self):
         if self.end_win is not None:
@@ -325,13 +431,14 @@ class Tray:
     def tick(self):
         if self.end_win is not None:
             self.end_win.tick()
+        if self.cover_win is not None:
+            self.cover_win.tick()
         return True
 
 
 def main():
     if os.geteuid() == 0:
         return
-    from gi.repository import Gdk
     prov = Gtk.CssProvider()
     prov.load_from_data(CSS)
     Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), prov,

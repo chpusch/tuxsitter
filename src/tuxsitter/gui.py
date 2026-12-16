@@ -697,7 +697,9 @@ class MainWindow(Gtk.ApplicationWindow):
         self.t_sub.set_text(sub)
         self.t_bar.set_value(min(1.0, used / limit) if limit else 0)
         online = _("Logged in right now") if st.get("online") else _("Not logged in")
-        if st.get("ending_in") is not None:
+        if st.get("covered") and st.get("online"):
+            online = _("Time is up - screen is covered")
+        elif st.get("ending_in") is not None:
             online = _("Will be logged out in {s} s").format(s=st["ending_in"])
         self.head_status.set_text(online)
         self.lock_switch.handler_block(self._lock_handler)
@@ -722,6 +724,14 @@ class MainWindow(Gtk.ApplicationWindow):
         hol = Gtk.Switch(active=bool(c.get("holiday_mode")))
         hol.connect("notify::active", lambda s, _pspec: self.set_val(c, "holiday_mode", s.get_active()))
         lst.add(setting_row(_("Holiday mode"), hol, _("During school holidays the weekend rules apply every day.")))
+        cov = Gtk.Switch(active=self.cfg.get("end_action") == "cover")
+        cov.connect("notify::active", lambda s, _pspec: self.set_val(
+            self.cfg, "end_action", "cover" if s.get_active() else "logout"))
+        lst.add(setting_row(_("Cover the screen when time is up"), cov,
+                            _("Instead of logging out, a full-screen cover takes keyboard and mouse. Apps and games "
+                              "keep running behind it until more time is unlocked with the parent PIN. "
+                              "Applies to all children. Needs an X11 session (e.g. Linux Mint); "
+                              "on Wayland the child is logged out as before.")))
         b.pack_start(lst, False, False, 0)
         for key, title in (("school", _("School days (Monday to Friday)")), ("weekend", _("Weekend (Saturday and Sunday)"))):
             b.pack_start(label(title, "ks-section"), False, False, 0)
@@ -963,7 +973,8 @@ class MainWindow(Gtk.ApplicationWindow):
         self._save_id = None
         r = daemon_call({"cmd": "set_config", "config": {
             "children": self.cfg["children"], "update_check": self.cfg.get("update_check", True),
-            "browser_doh_lock": self.cfg.get("browser_doh_lock", True)}},
+            "browser_doh_lock": self.cfg.get("browser_doh_lock", True),
+            "end_action": self.cfg.get("end_action", "logout")}},
             timeout=15)
         if not r or not r.get("ok"):
             self.hb.set_subtitle(None)
