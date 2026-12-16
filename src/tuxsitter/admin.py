@@ -227,6 +227,8 @@ def apply_settings(cfg, new):
     for key in ("update_check", "browser_doh_lock"):
         if key in new:
             cfg[key] = _bool(new[key])
+    if new.get("end_action") in ("cover", "logout"):
+        cfg["end_action"] = new["end_action"]
     return cfg
 
 

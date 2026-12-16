@@ -95,6 +95,7 @@ DEFAULT_CONFIG = {
     "pin": None,
     "update_check": True,   # look for a newer release on GitHub once a day
     "browser_doh_lock": True,   # switch off the browsers' own DNS (policies for all accounts)
+    "end_action": "logout",  # time is up: "logout" after a countdown, or "cover" the screen (apps keep running)
     "children": {},
 }
 

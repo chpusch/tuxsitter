@@ -11,76 +11,76 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: src/tuxsitter/common.py:258
+#: src/tuxsitter/common.py:259
 msgid "Invalid request."
 msgstr "Ungültige Anfrage."
 
-#: src/tuxsitter/common.py:259
+#: src/tuxsitter/common.py:260
 #, python-brace-format
 msgid "Too many attempts. Please try again in {time}."
 msgstr "Zu viele Versuche. Bitte in {time} erneut versuchen."
 
-#: src/tuxsitter/common.py:260
+#: src/tuxsitter/common.py:261
 msgid "No parent PIN has been set yet."
 msgstr "Es wurde noch keine Eltern-PIN festgelegt."
 
-#: src/tuxsitter/common.py:261
+#: src/tuxsitter/common.py:262
 msgid "Wrong PIN."
 msgstr "PIN falsch."
 
-#: src/tuxsitter/common.py:262
+#: src/tuxsitter/common.py:263
 msgid "Permission denied."
 msgstr "Keine Berechtigung."
 
-#: src/tuxsitter/common.py:263
+#: src/tuxsitter/common.py:264
 msgid "Unknown child."
 msgstr "Unbekanntes Kind."
 
-#: src/tuxsitter/common.py:264
+#: src/tuxsitter/common.py:265
 msgid "Unknown command."
 msgstr "Unbekannter Befehl."
 
-#: src/tuxsitter/common.py:265
+#: src/tuxsitter/common.py:266
 msgid "Internal error."
 msgstr "Interner Fehler."
 
-#: src/tuxsitter/common.py:266
+#: src/tuxsitter/common.py:267
 msgid "The Tuxsitter service is not reachable."
 msgstr "Der Tuxsitter-Dienst ist nicht erreichbar."
 
-#: src/tuxsitter/common.py:267
+#: src/tuxsitter/common.py:268
 msgid "Invalid NextDNS profile ID."
 msgstr "Ungültige NextDNS-Profil-ID."
 
-#: src/tuxsitter/common.py:268
+#: src/tuxsitter/common.py:269
 msgid "Invalid DNS server address."
 msgstr "Ungültige DNS-Server-Adresse."
 
-#: src/tuxsitter/common.py:269
+#: src/tuxsitter/common.py:270
 msgid "The filter did not return an address."
 msgstr "Der Filter hat keine Adresse geliefert."
 
-#: src/tuxsitter/common.py:270
+#: src/tuxsitter/common.py:271
 msgid "Please confirm with your password first."
 msgstr "Bitte zuerst mit deinem Passwort bestätigen."
 
-#: src/tuxsitter/common.py:271
+#: src/tuxsitter/common.py:272
 msgid "Authentication failed."
 msgstr "Anmeldung fehlgeschlagen."
 
-#: src/tuxsitter/common.py:272
+#: src/tuxsitter/common.py:273
 msgid "The password check (polkit) is not available on this system."
 msgstr "Die Passwortprüfung (polkit) ist auf diesem System nicht verfügbar."
 
-#: src/tuxsitter/common.py:273
+#: src/tuxsitter/common.py:274
 msgid "Invalid or already existing username."
 msgstr "Ungültiger oder bereits vorhandener Benutzername."
 
-#: src/tuxsitter/common.py:274
+#: src/tuxsitter/common.py:275
 msgid "The password must have at least 4 characters."
 msgstr "Das Passwort muss mindestens 4 Zeichen haben."
 
-#: src/tuxsitter/common.py:275
+#: src/tuxsitter/common.py:276
 msgid "The account could not be created."
 msgstr "Das Konto konnte nicht angelegt werden."
 
@@ -116,33 +116,33 @@ msgstr "Eigener DNS-Server"
 msgid "IP address(es) of your own filter, e.g. Pi-hole. Separate several with commas."
 msgstr "IP-Adresse(n) eines eigenen Filters, z. B. Pi-hole. Mehrere mit Komma trennen."
 
-#: src/tuxsitter/common.py:237
+#: src/tuxsitter/common.py:238
 #, python-brace-format
 msgid "{m} min"
 msgstr "{m} Min"
 
-#: src/tuxsitter/common.py:254
+#: src/tuxsitter/common.py:255
 #, python-brace-format
 msgid "tomorrow from {time}"
 msgstr "morgen ab {time} Uhr"
 
-#: src/tuxsitter/common.py:228
+#: src/tuxsitter/common.py:229
 #, python-brace-format
 msgid "{s} s"
 msgstr "{s} Sek"
 
-#: src/tuxsitter/common.py:234
+#: src/tuxsitter/common.py:235
 #, python-brace-format
 msgid "{h} h {m} min"
 msgstr "{h} Std {m} Min"
 
-#: src/tuxsitter/common.py:236
-#: src/tuxsitter/gui.py:743
+#: src/tuxsitter/common.py:237
+#: src/tuxsitter/gui.py:753
 #, python-brace-format
 msgid "{h} h"
 msgstr "{h} Std"
 
-#: src/tuxsitter/common.py:253
+#: src/tuxsitter/common.py:254
 #, python-brace-format
 msgid "today from {time}"
 msgstr "heute ab {time} Uhr"
@@ -211,7 +211,7 @@ msgstr "Neues Konto für mein Kind anlegen"
 
 #: src/tuxsitter/gui.py:451
 #: src/tuxsitter/gui.py:458
-#: src/tuxsitter/gui.py:1164
+#: src/tuxsitter/gui.py:1175
 msgid "Start service"
 msgstr "Dienst starten"
 
@@ -220,12 +220,12 @@ msgid "Download"
 msgstr "Herunterladen"
 
 #: src/tuxsitter/gui.py:592
-#: src/tuxsitter/gui.py:1079
+#: src/tuxsitter/gui.py:1090
 msgid "Remove rights"
 msgstr "Rechte entfernen"
 
 #: src/tuxsitter/gui.py:674
-#: src/tuxsitter/gui.py:1006
+#: src/tuxsitter/gui.py:1017
 msgid "Locked today"
 msgstr "Heute gesperrt"
 
@@ -237,19 +237,23 @@ msgstr "Gerade angemeldet"
 msgid "Not logged in"
 msgstr "Nicht angemeldet"
 
-#: src/tuxsitter/gui.py:735
+#: src/tuxsitter/gui.py:701
+msgid "Time is up - screen is covered"
+msgstr "Zeit ist um – Bildschirm ist verdeckt"
+
+#: src/tuxsitter/gui.py:745
 msgid "Limit screen time per day"
 msgstr "Bildschirmzeit pro Tag begrenzen"
 
-#: src/tuxsitter/gui.py:899
+#: src/tuxsitter/gui.py:909
 msgid "Please enter your NextDNS profile ID (my.nextdns.io → Setup). Without a valid ID your child has no internet."
 msgstr "Bitte die NextDNS-Profil-ID eintragen (my.nextdns.io → Einrichtung). Ohne gültige ID hat dein Kind kein Internet."
 
-#: src/tuxsitter/gui.py:920
+#: src/tuxsitter/gui.py:930
 msgid "Testing…"
 msgstr "Teste …"
 
-#: src/tuxsitter/gui.py:951
+#: src/tuxsitter/gui.py:961
 msgid "Saving…"
 msgstr "Speichere …"
 
@@ -258,7 +262,7 @@ msgid "Open this address in your browser:"
 msgstr "Öffne diese Adresse in deinem Browser:"
 
 #: src/tuxsitter/gui.py:192
-#: src/tuxsitter/tray.py:111
+#: src/tuxsitter/tray.py:115
 msgid "Parent PIN"
 msgstr "Eltern-PIN"
 
@@ -391,7 +395,7 @@ msgid "Remove child from Tuxsitter"
 msgstr "Kind aus Tuxsitter entfernen"
 
 #: src/tuxsitter/gui.py:676
-#: src/tuxsitter/gui.py:1008
+#: src/tuxsitter/gui.py:1019
 msgid "Unlimited"
 msgstr "Unbegrenzt"
 
@@ -403,151 +407,159 @@ msgstr "Tageslimit – zählt nur, solange dein Kind angemeldet ist."
 msgid "holiday mode"
 msgstr "Ferienmodus"
 
-#: src/tuxsitter/gui.py:724
+#: src/tuxsitter/gui.py:726
 msgid "Holiday mode"
 msgstr "Ferienmodus"
 
-#: src/tuxsitter/gui.py:724
+#: src/tuxsitter/gui.py:726
 msgid "During school holidays the weekend rules apply every day."
 msgstr "In den Ferien gelten an allen Tagen die Wochenend-Regeln."
 
-#: src/tuxsitter/gui.py:726
+#: src/tuxsitter/gui.py:730
+msgid "Cover the screen when time is up"
+msgstr "Bildschirm verdecken, wenn die Zeit um ist"
+
+#: src/tuxsitter/gui.py:731
+msgid "Instead of logging out, a full-screen cover takes keyboard and mouse. Apps and games keep running behind it until more time is unlocked with the parent PIN. Applies to all children. Needs an X11 session (e.g. Linux Mint); on Wayland the child is logged out as before."
+msgstr "Statt abzumelden, legt sich ein Vollbild über alles und übernimmt Tastatur und Maus. Apps und Spiele laufen dahinter weiter, bis mit der Eltern-PIN mehr Zeit freigegeben wird. Gilt für alle Kinder. Braucht eine X11-Sitzung (z. B. Linux Mint); unter Wayland wird das Kind wie bisher abgemeldet."
+
+#: src/tuxsitter/gui.py:736
 msgid "School days (Monday to Friday)"
 msgstr "Schultage (Montag bis Freitag)"
 
-#: src/tuxsitter/gui.py:726
+#: src/tuxsitter/gui.py:736
 msgid "Weekend (Saturday and Sunday)"
 msgstr "Wochenende (Samstag und Sonntag)"
 
-#: src/tuxsitter/gui.py:765
+#: src/tuxsitter/gui.py:775
 msgid "Only at certain times"
 msgstr "Nur zu bestimmten Uhrzeiten"
 
-#: src/tuxsitter/gui.py:775
+#: src/tuxsitter/gui.py:785
 msgid "from"
 msgstr "von"
 
-#: src/tuxsitter/gui.py:777
+#: src/tuxsitter/gui.py:787
 msgid "to"
 msgstr "bis"
 
-#: src/tuxsitter/gui.py:806
+#: src/tuxsitter/gui.py:816
 msgid "Internet filter on"
 msgstr "Internet-Filter aktiv"
 
-#: src/tuxsitter/gui.py:807
+#: src/tuxsitter/gui.py:817
 msgid "Applies to this account only. Your own accounts stay unfiltered."
 msgstr "Gilt nur für dieses Konto. Deine eigenen Konten bleiben ungefiltert."
 
-#: src/tuxsitter/gui.py:812
+#: src/tuxsitter/gui.py:822
 msgid "Filter provider"
 msgstr "Filter-Anbieter"
 
-#: src/tuxsitter/gui.py:815
+#: src/tuxsitter/gui.py:825
 msgid "Profile ID (6 characters)"
 msgstr "Profil-ID (6 Zeichen)"
 
-#: src/tuxsitter/gui.py:817
+#: src/tuxsitter/gui.py:827
 msgid "e.g. 192.168.1.2"
 msgstr "z. B. 192.168.1.2"
 
-#: src/tuxsitter/gui.py:842
+#: src/tuxsitter/gui.py:852
 msgid "Test connection"
 msgstr "Verbindung testen"
 
-#: src/tuxsitter/gui.py:855
+#: src/tuxsitter/gui.py:865
 msgid "Extra protection"
 msgstr "Zusätzlicher Schutz"
 
-#: src/tuxsitter/gui.py:859
+#: src/tuxsitter/gui.py:869
 msgid "Enforce SafeSearch"
 msgstr "SafeSearch erzwingen"
 
-#: src/tuxsitter/gui.py:859
+#: src/tuxsitter/gui.py:869
 msgid "Google, Bing and DuckDuckGo only show family-friendly results."
 msgstr "Google, Bing und DuckDuckGo zeigen nur jugendfreie Ergebnisse."
 
-#: src/tuxsitter/gui.py:861
+#: src/tuxsitter/gui.py:871
 msgid "No restriction"
 msgstr "Keine Einschränkung"
 
-#: src/tuxsitter/gui.py:861
+#: src/tuxsitter/gui.py:871
 msgid "Restricted"
 msgstr "Eingeschränkt"
 
-#: src/tuxsitter/gui.py:861
+#: src/tuxsitter/gui.py:871
 msgid "Strict"
 msgstr "Streng"
 
-#: src/tuxsitter/gui.py:865
+#: src/tuxsitter/gui.py:875
 msgid "Restricted Mode hides videos that are not suitable for children."
 msgstr "Der eingeschränkte Modus blendet nicht jugendfreie Videos aus."
 
-#: src/tuxsitter/gui.py:868
+#: src/tuxsitter/gui.py:878
 msgid "Block workarounds"
 msgstr "Umgehung blockieren"
 
-#: src/tuxsitter/gui.py:869
+#: src/tuxsitter/gui.py:879
 msgid "Blocks known third-party DNS services. Unknown services and VPNs are only recognised by a strict filter such as CleanBrowsing or OpenDNS."
 msgstr "Sperrt bekannte fremde DNS-Dienste. Unbekannte Dienste und VPNs erkennt nur ein strenger Filter wie CleanBrowsing oder OpenDNS."
 
-#: src/tuxsitter/gui.py:873
+#: src/tuxsitter/gui.py:883
 msgid "Lock DNS settings in browsers"
 msgstr "DNS-Einstellung in Browsern sperren"
 
-#: src/tuxsitter/gui.py:874
+#: src/tuxsitter/gui.py:884
 msgid "Firefox, Chrome, Chromium, Brave, Edge and Vivaldi can no longer use their own DNS. Applies to all accounts on this computer - for you nothing changes in practice."
 msgstr "Firefox, Chrome, Chromium, Brave, Edge und Vivaldi können kein eigenes DNS mehr nutzen. Gilt für alle Konten an diesem PC – für dich ändert sich in der Praxis nichts."
 
-#: src/tuxsitter/gui.py:934
+#: src/tuxsitter/gui.py:944
 msgid "Screen time of the last 14 days"
 msgstr "Bildschirmzeit der letzten 14 Tage"
 
-#: src/tuxsitter/gui.py:970
-#: src/tuxsitter/gui.py:1051
+#: src/tuxsitter/gui.py:981
+#: src/tuxsitter/gui.py:1062
 msgid "Saving failed"
 msgstr "Speichern fehlgeschlagen"
 
-#: src/tuxsitter/gui.py:972
-#: src/tuxsitter/gui.py:1048
+#: src/tuxsitter/gui.py:983
+#: src/tuxsitter/gui.py:1059
 msgid "Saved"
 msgstr "Gespeichert"
 
-#: src/tuxsitter/gui.py:980
-#: src/tuxsitter/gui.py:1066
-#: src/tuxsitter/gui.py:1083
+#: src/tuxsitter/gui.py:991
+#: src/tuxsitter/gui.py:1077
+#: src/tuxsitter/gui.py:1094
 msgid "Error"
 msgstr "Fehler"
 
-#: src/tuxsitter/gui.py:1002
+#: src/tuxsitter/gui.py:1013
 msgid "Paused"
 msgstr "Pausiert"
 
-#: src/tuxsitter/gui.py:1075
+#: src/tuxsitter/gui.py:1086
 msgid "Not possible"
 msgstr "Nicht möglich"
 
-#: src/tuxsitter/gui.py:1075
+#: src/tuxsitter/gui.py:1086
 msgid "This is your own account."
 msgstr "Das ist dein eigenes Konto."
 
-#: src/tuxsitter/gui.py:1077
+#: src/tuxsitter/gui.py:1088
 msgid "Remove administrator rights?"
 msgstr "Administrator-Rechte entfernen?"
 
-#: src/tuxsitter/gui.py:1088
+#: src/tuxsitter/gui.py:1099
 msgid "Time limits and the internet filter will no longer apply. The user account itself is kept."
 msgstr "Zeitlimits und Internet-Filter gelten dann nicht mehr. Das Benutzerkonto selbst bleibt erhalten."
 
-#: src/tuxsitter/gui.py:1089
+#: src/tuxsitter/gui.py:1100
 msgid "Remove"
 msgstr "Entfernen"
 
-#: src/tuxsitter/gui.py:1134
+#: src/tuxsitter/gui.py:1145
 msgid "Screen time, allowed hours and an internet filter for children's accounts on Linux."
 msgstr "Bildschirmzeit, erlaubte Uhrzeiten und ein Internet-Filter für Kinderkonten unter Linux."
 
-#: src/tuxsitter/gui.py:1220
+#: src/tuxsitter/gui.py:1231
 msgid "Unexpected error"
 msgstr "Unerwarteter Fehler"
 
@@ -594,29 +606,24 @@ msgstr "Heute genutzt: {used} von {limit}"
 msgid "Used today: {used}"
 msgstr "Heute genutzt: {used}"
 
-#: src/tuxsitter/gui.py:701
-#, python-brace-format
-msgid "Will be logged out in {s} s"
-msgstr "Wird in {s} Sek. abgemeldet"
-
-#: src/tuxsitter/gui.py:753
+#: src/tuxsitter/gui.py:763
 msgid "no time"
 msgstr "keine Zeit"
 
-#: src/tuxsitter/gui.py:785
+#: src/tuxsitter/gui.py:795
 msgid "End must be after start"
 msgstr "Ende muss nach dem Start liegen"
 
-#: src/tuxsitter/gui.py:1112
+#: src/tuxsitter/gui.py:1123
 #, python-brace-format
 msgid "Tuxsitter {version} is available (installed: {installed})."
 msgstr "Tuxsitter {version} ist verfügbar (installiert: {installed})."
 
-#: src/tuxsitter/gui.py:1163
+#: src/tuxsitter/gui.py:1174
 msgid "The Tuxsitter service is not running"
 msgstr "Der Tuxsitter-Dienst läuft nicht"
 
-#: src/tuxsitter/gui.py:1164
+#: src/tuxsitter/gui.py:1175
 msgid "Start it now? Your password will be requested."
 msgstr "Jetzt starten? Dein Passwort wird abgefragt."
 
@@ -649,16 +656,21 @@ msgstr "Gerade keine Zeit"
 msgid "allowed {start}-{end}"
 msgstr "erlaubt {start}–{end} Uhr"
 
-#: src/tuxsitter/gui.py:909
+#: src/tuxsitter/gui.py:703
+#, python-brace-format
+msgid "Will be logged out in {s} s"
+msgstr "Wird in {s} Sek. abgemeldet"
+
+#: src/tuxsitter/gui.py:919
 msgid "Please enter a valid IP address. Without it your child has no internet."
 msgstr "Bitte eine gültige IP-Adresse eintragen. Ohne sie hat dein Kind kein Internet."
 
-#: src/tuxsitter/gui.py:1078
+#: src/tuxsitter/gui.py:1089
 #, python-brace-format
 msgid "{name} will no longer be able to install programs or switch off the protection. Takes effect at the next login."
 msgstr "{name} kann danach keine Programme mehr installieren und den Schutz nicht abschalten. Wirksam ab der nächsten Anmeldung."
 
-#: src/tuxsitter/gui.py:1087
+#: src/tuxsitter/gui.py:1098
 #, python-brace-format
 msgid "Remove {name}?"
 msgstr "{name} entfernen?"
@@ -668,18 +680,18 @@ msgid "Welcome to Tuxsitter!"
 msgstr "Willkommen bei Tuxsitter!"
 
 #: src/tuxsitter/gui.py:680
-#: src/tuxsitter/gui.py:1012
-#: src/tuxsitter/tray.py:318
+#: src/tuxsitter/gui.py:1023
+#: src/tuxsitter/tray.py:424
 #, python-brace-format
 msgid "{time} left"
 msgstr "Noch {time}"
 
-#: src/tuxsitter/gui.py:715
+#: src/tuxsitter/gui.py:717
 #, python-brace-format
 msgid "Average of the last 7 days: {time} per day"
 msgstr "Durchschnitt der letzten 7 Tage: {time} pro Tag"
 
-#: src/tuxsitter/gui.py:1221
+#: src/tuxsitter/gui.py:1232
 #, python-brace-format
 msgid "Please report this at {url} and attach {log}."
 msgstr "Bitte melde das unter {url} und hänge {log} an."
@@ -688,99 +700,114 @@ msgstr "Bitte melde das unter {url} und hänge {log} an."
 msgid "The passwords do not match."
 msgstr "Die Passwörter stimmen nicht überein."
 
-#: src/tuxsitter/gui.py:926
+#: src/tuxsitter/gui.py:936
 #, python-brace-format
 msgid "Filter answers ({ms} ms)"
 msgstr "Filter antwortet ({ms} ms)"
 
-#: src/tuxsitter/gui.py:1010
-#: src/tuxsitter/tray.py:279
+#: src/tuxsitter/gui.py:1021
+#: src/tuxsitter/tray.py:371
 msgid "No time left"
 msgstr "Keine Zeit mehr"
 
-#: src/tuxsitter/tray.py:59
+#: src/tuxsitter/tray.py:62
 msgid "Your screen time for today is used up."
 msgstr "Deine Bildschirmzeit für heute ist aufgebraucht."
 
-#: src/tuxsitter/tray.py:60
+#: src/tuxsitter/tray.py:63
 msgid "This is not screen time right now."
 msgstr "Jetzt ist keine Bildschirmzeit."
 
-#: src/tuxsitter/tray.py:61
+#: src/tuxsitter/tray.py:64
 msgid "The computer is locked for today."
 msgstr "Der PC ist für heute gesperrt."
 
-#: src/tuxsitter/tray.py:183
+#: src/tuxsitter/tray.py:187
 msgid "Save your work now - you will be logged out shortly."
 msgstr "Speichere jetzt deine Arbeit – du wirst gleich abgemeldet."
 
-#: src/tuxsitter/tray.py:114
+#: src/tuxsitter/tray.py:247
+msgid "Everything keeps running in the background."
+msgstr "Alles läuft im Hintergrund weiter."
+
+#: src/tuxsitter/tray.py:118
 msgid "Unlock"
 msgstr "Freischalten"
 
-#: src/tuxsitter/tray.py:132
+#: src/tuxsitter/tray.py:136
 msgid "Extra time"
 msgstr "Extrazeit"
 
-#: src/tuxsitter/tray.py:140
-#: src/tuxsitter/tray.py:146
+#: src/tuxsitter/tray.py:144
+#: src/tuxsitter/tray.py:150
 msgid "More time"
 msgstr "Mehr Zeit"
 
-#: src/tuxsitter/tray.py:147
+#: src/tuxsitter/tray.py:151
 msgid "Ask your parents - they can unlock extra time here with their PIN."
 msgstr "Frag deine Eltern – sie können hier mit ihrer PIN Extrazeit freischalten."
 
-#: src/tuxsitter/tray.py:158
-#: src/tuxsitter/tray.py:295
+#: src/tuxsitter/tray.py:162
+#: src/tuxsitter/tray.py:212
+#: src/tuxsitter/tray.py:396
 msgid "Time is up"
 msgstr "Zeit ist um"
 
-#: src/tuxsitter/tray.py:173
+#: src/tuxsitter/tray.py:177
 msgid "Parents: unlock more time"
 msgstr "Eltern: mehr Zeit freischalten"
 
-#: src/tuxsitter/tray.py:180
+#: src/tuxsitter/tray.py:184
+#: src/tuxsitter/tray.py:246
 msgid "Your time is up."
 msgstr "Deine Zeit ist um."
 
-#: src/tuxsitter/tray.py:208
+#: src/tuxsitter/tray.py:236
+msgid "More time can be unlocked with the parent PIN."
+msgstr "Mehr Zeit gibt es mit der Eltern-PIN."
+
+#: src/tuxsitter/tray.py:239
+msgid "Log out"
+msgstr "Abmelden"
+
+#: src/tuxsitter/tray.py:298
 msgid "Ask for more time…"
 msgstr "Mehr Zeit erbitten …"
 
-#: src/tuxsitter/tray.py:277
+#: src/tuxsitter/tray.py:369
 msgid "Unlimited today"
 msgstr "Heute unbegrenzt"
 
-#: src/tuxsitter/tray.py:288
+#: src/tuxsitter/tray.py:380
 msgid "No time-of-day limit"
 msgstr "Keine Uhrzeit-Begrenzung"
 
-#: src/tuxsitter/tray.py:132
+#: src/tuxsitter/tray.py:136
 #, python-brace-format
 msgid "+{time} unlocked."
 msgstr "+{time} freigeschaltet."
 
-#: src/tuxsitter/tray.py:185
+#: src/tuxsitter/tray.py:189
+#: src/tuxsitter/tray.py:250
 #, python-brace-format
 msgid "Next screen time: {when}."
 msgstr "Nächste Bildschirmzeit: {when}."
 
-#: src/tuxsitter/tray.py:288
+#: src/tuxsitter/tray.py:380
 #, python-brace-format
 msgid "Allowed from {start} to {end}"
 msgstr "Erlaubt von {start} bis {end} Uhr"
 
-#: src/tuxsitter/tray.py:319
+#: src/tuxsitter/tray.py:425
 msgid "Your screen time is almost over. Save your things in time."
 msgstr "Deine Bildschirmzeit ist bald um. Speichere rechtzeitig deine Sachen."
 
-#: src/tuxsitter/tray.py:283
+#: src/tuxsitter/tray.py:375
 #, python-brace-format
 msgid "{time} left today (until {until})"
 msgstr "Heute noch {time} (bis {until} Uhr)"
 
-#: src/tuxsitter/tray.py:285
+#: src/tuxsitter/tray.py:377
 #, python-brace-format
 msgid "{time} left today"
 msgstr "Heute noch {time}"
